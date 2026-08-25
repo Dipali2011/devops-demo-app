@@ -1,10 +1,5 @@
 from flask import Flask, jsonify, request
 
-@app.route("/version")
-def version():
-    return jsonify({
-        "version": "1.0"
-    })
 app = Flask(__name__)
 
 tasks = [
@@ -47,6 +42,13 @@ def create_task():
     tasks.append(task)
 
     return jsonify(task), 201
+
+
+@app.route("/version")
+def version():
+    return jsonify({
+        "version": "1.0"
+    })
 
 
 if __name__ == "__main__":
