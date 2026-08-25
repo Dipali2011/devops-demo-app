@@ -1,5 +1,10 @@
 from flask import Flask, jsonify, request
 
+@app.route("/version")
+def version():
+    return jsonify({
+        "version": "1.0"
+    })
 app = Flask(__name__)
 
 tasks = [
